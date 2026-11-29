@@ -1,0 +1,19 @@
+# Repo-wide rules. ESP-IDF-specific rules live in firmware/.gitignore.
+
+# ---- VS Code ----
+# Per-folder settings.json files hold machine-specific absolute paths written by the
+# ESP-IDF, clangd and CMake Tools extensions. Shared settings live in discless.code-workspace.
+**/.vscode/settings.json
+
+# ---- Python (host-side scripts) ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ---- Editor / OS clutter ----
+*.swp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini

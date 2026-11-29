@@ -1,0 +1,22 @@
+# ESP-IDF project rules. Repo-wide rules (OS clutter, Python, VS Code settings)
+# live in ../.gitignore.
+
+# ---- ESP-IDF build output ----
+build/
+build-*/
+
+# ---- ESP-IDF config ----
+# sdkconfig IS committed (it is the project's config). Only the backup is ignored.
+sdkconfig.old
+
+# ---- ESP-IDF component manager ----
+# Downloaded components are re-fetched from dependencies.lock / idf_component.yml.
+# Commit dependencies.lock so everyone gets the same versions.
+managed_components/
+
+# ---- clangd ----
+# The .clangd config file IS committed: it is portable and has a hand-added
+# BuiltinHeaders line the extension won't regenerate. Only index caches are ignored.
+.cache/
+.clangd/
+compile_commands.json

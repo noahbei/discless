@@ -1,0 +1,35 @@
+{
+  // Open this file (File > Open Workspace from File...) instead of the bare folder.
+  // ESP-IDF treats each workspace folder as a project root, so the firmware repo
+  // is listed as its own folder. It is listed first so ESP-IDF picks it by default;
+  // switch with "ESP-IDF: Pick a Workspace Folder" (or the status bar folder button).
+  "folders": [
+    { "name": "firmware", "path": "firmware" },
+    { "name": "discless", "path": "." }
+  ],
+  "settings": {
+    "C_Cpp.intelliSenseEngine": "disabled",
+    "idf.currentSetup": "C:\\esp\\v6.1.1\\esp-idf",
+    "idf.openOcdConfigs": [
+      "interface/ftdi/esp_ftdi.cfg",
+      "target/esp32.cfg"
+    ],
+    "idf.customExtraVars": {
+      "IDF_TARGET": "esp32",
+      // Silences the "environment is not configured to handle Unicode" warning
+      "PYTHONUTF8": "1"
+    },
+    "idf.extensionActivationMode": "always",
+
+    // Keep CMake Tools from trying to configure the non-IDF root folder
+    "cmake.configureOnOpen": false,
+    "cmake.configureOnEdit": false,
+    "cmake.automaticReconfigure": false,
+    "cmake.autoSelectActiveFolder": false,
+
+    // Don't show the firmware files twice in the explorer (they appear under "firmware")
+    "files.exclude": {
+      "firmware": true
+    }
+  }
+}
