@@ -1,0 +1,14 @@
+# Linker placement for the iebus component.
+#
+# iebus_message_frame runs inside the PHY's ISR, once per bus bit. The ISR must
+# keep running while the flash cache is disabled (flash writes, OTA, NVS), so
+# the whole object goes in internal RAM:
+#   noflash = text -> IRAM, rodata -> DRAM
+# rodata matters as much as text here: the field table, switch jump tables and
+# literal pools would otherwise stay in flash and fault with the cache off.
+# This is an object-level mapping on purpose. A per-function entry would move
+# the code but leave the const data in flash.
+[mapping:iebus]
+archive: libiebus.a
+entries:
+    iebus_message_frame (noflash)
