@@ -9,6 +9,16 @@
   ],
   "settings": {
     "C_Cpp.intelliSenseEngine": "disabled",
+
+    // clangd settings must live here, not in firmware/.vscode/settings.json:
+    // in a multi-root workspace VS Code ignores window/machine-scoped settings
+    // (clangd.path, clangd.arguments) from folder settings files.
+    "clangd.path": "C:\\Espressif\\tools\\esp-clangd\\esp-21.1.3_20260408\\esp-clangd\\bin\\clangd.exe",
+    "clangd.arguments": [
+      "--background-index",
+      "--query-driver=**",
+      "--compile-commands-dir=c:\\Users\\nbeid\\code\\IEBus\\discless\\firmware\\build"
+    ],
     "idf.currentSetup": "C:\\esp\\v6.1.1\\esp-idf",
     "idf.openOcdConfigs": [
       "interface/ftdi/esp_ftdi.cfg",
